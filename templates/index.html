@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Breast Cancer Predictor</title></head>
+<body>
+  <h1>Breast Cancer Prediction (Decision Tree)</h1>
+  <p>Enter each value from 1 to 10.</p>
+  <form action="/predict" method="post">
+    {% for f in features %}
+      <label>{{ f }}</label>
+      <input type="number" name="{{ f }}" min="1" max="10" required><br>
+    {% endfor %}
+    <button type="submit">Predict</button>
+  </form>
+  {% if prediction %}<h2>Prediction: {{ prediction }}</h2>{% endif %}
+</body>
+</html>
